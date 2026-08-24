@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
 
 import { menuFilters, menuSections, menuVisualFeature, type MenuFilter } from "@/data/menu";
@@ -29,7 +30,7 @@ export function MenuExperience() {
           <div className="menu-story-group" key={section.id}>
             {section.id === "island-mix" && filter === "All" ? (
               <figure className="menu-visual-feature">
-                <img src={menuVisualFeature.image} alt={menuVisualFeature.imageAlt} />
+                <Image src={menuVisualFeature.image} alt={menuVisualFeature.imageAlt} width={4032} height={3024} />
                 <figcaption>
                   <span>{menuVisualFeature.eyebrow}</span>
                   <strong>{menuVisualFeature.title}</strong>
@@ -38,7 +39,7 @@ export function MenuExperience() {
               </figure>
             ) : null}
             <section className={`menu-story menu-story--${section.layout}`}>
-              <span className="menu-story-number" aria-hidden="true">{section.number}</span>
+              {section.image ? <div className="menu-story-media"><Image src={section.image.src} alt={section.image.alt} width={4032} height={3024} /></div> : null}
               <div className="menu-story-copy">
                 <p className="menu-story-kicker">{section.subtitle}</p>
                 <h2>{section.title}</h2>

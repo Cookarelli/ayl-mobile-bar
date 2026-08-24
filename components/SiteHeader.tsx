@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
@@ -20,10 +21,17 @@ export function SiteHeader() {
   return (
     <header className="site-header">
       <Link className="brand" href="/" aria-label="Alcohol You Later home">
-        <span className="brand-mark">AYL</span>
+        <Image
+          className="brand-logo"
+          src="/ayl/brand/ayl-logo-primary.png"
+          alt=""
+          width={58}
+          height={58}
+          priority
+        />
         <span className="brand-copy">
           <span>Alcohol You Later</span>
-          <small>Owner Preview</small>
+          <small>Mobile Bar</small>
         </span>
       </Link>
       <nav className="desktop-nav" aria-label="Primary navigation">
@@ -43,7 +51,7 @@ export function SiteHeader() {
         {open ? <X size={22} /> : <Menu size={23} />}
       </button>
       {open && (
-        <nav id="mobile-navigation" className="mobile-nav-panel open" aria-label="Mobile navigation">
+        <nav id="mobile-navigation" className="mobile-nav-panel open" aria-label="Mobile menu">
           {links.map(([label, href]) => (
             <Link onClick={() => setOpen(false)} className={pathname === href ? "active" : ""} href={href} key={href}>{label}</Link>
           ))}

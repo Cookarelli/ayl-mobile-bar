@@ -1,11 +1,12 @@
+import Image from "next/image";
 import Link from "next/link";
 
 export function SiteFooter() {
   return (
     <footer>
       <div className="footer-brand">
-        <span className="brand-mark">AYL</span>
-        <p>Alcohol You Later<br /><small>Mobile Dry Bar</small></p>
+        <Image className="footer-logo" src="/ayl/brand/ayl-logo-primary.png" alt="Alcohol You Later" width={96} height={96} />
+        <p>Alcohol You Later<br /><small>Mobile Bar</small></p>
       </div>
       <p className="footer-note">We bring the bar. You bring the party.</p>
       <div className="footer-links">

@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, Check, Sparkles } from "lucide-react";
+import Image from "next/image";
+import { ArrowLeft, ArrowRight, Sparkles } from "lucide-react";
 import { FormEvent, useState } from "react";
 
 type BookingDraft = {
@@ -48,7 +49,7 @@ export default function BookPage() {
     setComplete(true);
   }
 
-  if (complete) return <main className="interior-page confirmation-page"><section className="confirmation"><span className="confirmation-icon"><Check size={34} /></span><p className="eyebrow">Booking request saved</p><h1>Your party is officially<br /><em>on our radar.</em></h1><p>Misty will review the details and follow up about availability.</p><div className="confirmation-actions"><Link className="button" href="/">Back Home</Link><Link className="button button-outline" href="/events">View Upcoming Events</Link></div><small>This preview is saved on this device and has not been sent.</small></section></main>;
+  if (complete) return <main className="interior-page confirmation-page"><section className="confirmation"><Image className="confirmation-logo" src="/ayl/brand/ayl-logo-primary.png" alt="Alcohol You Later" width={144} height={144} /><p className="eyebrow">Booking request saved</p><h1>Your party is officially<br /><em>on our radar.</em></h1><p>Misty will review the details and follow up about availability.</p><div className="confirmation-actions"><Link className="button" href="/">Back Home</Link><Link className="button button-outline" href="/events">View Upcoming Events</Link></div><small>Your details are saved on this device and have not been sent.</small></section></main>;
 
   return (
     <main className="interior-page booking-page">

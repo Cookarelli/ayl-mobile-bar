@@ -1,12 +1,10 @@
-/* Owner-preview polish: keeps the interface feeling intentional across screen sizes. */
+/* Responsive polish for the AYL brand experience. */
 .brand-copy { display: grid; gap: 2px; line-height: 1.05; }
 .brand-copy small { color: #b9aa95; font: 700 7px/1 var(--font-geist-sans); letter-spacing: .14em; text-transform: uppercase; }
 .brand, .mobile-menu-button { min-width: 44px; min-height: 44px; }
 .text-link { min-height: 44px; align-items: center; }
 .footer-links a { display: inline-flex; align-items: center; min-height: 44px; }
-.preview-label { display: inline-flex; align-items: center; color: var(--copper); font-size: 8px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
 .schedule-note { max-width: 640px; margin: -24px 0 34px; color: #95887b; font-size: 13px; line-height: 1.7; }
-.event-card .preview-label { margin-bottom: 16px; }
 .event-date { display: flex; align-items: baseline; gap: 8px; color: var(--gold); text-transform: uppercase; }
 .event-date span { font-size: 10px; font-weight: 800; letter-spacing: .14em; }
 .event-date strong { font: 400 22px/1 Georgia, serif; }
@@ -65,9 +63,42 @@
   .hero-actions .text-link { padding-right: 0; }
  .location-actions .button, .location-actions .text-link { min-height: 44px; }
  .choice-card, .segmented-control button, .calendar-button { min-height: 44px; }
- /* The visual notification is featured in the desktop owner preview; on phones it
-    would compete with the live status card and primary actions. */
+ /* On phones, the notification would compete with the live status and primary actions. */
  .demo-toast { display: none; }
+}
+
+/* Official brand identity and neon-first homepage hero. */
+.site-header { background: #050505ed; border-color: #c989322b; }
+.brand-logo { display: block; flex: 0 0 auto; width: 58px; height: 58px; object-fit: contain; }
+.brand-copy small { color: var(--gold); }
+
+.hero { display: block; min-height: 680px; height: auto; padding: 0; background: radial-gradient(circle at 76% 46%, #3b240d55, transparent 35%), #050505; }
+.hero-grid { display: grid; grid-template-columns: minmax(0, .92fr) minmax(480px, 1.08fr); align-items: center; gap: clamp(34px, 5vw, 88px); min-height: min(calc(100svh - 78px), 850px); padding: clamp(64px, 7vw, 100px) clamp(24px, 7vw, 112px); }
+.hero-copy { z-index: 2; max-width: 650px; }
+.hero-copy::before { content: none; }
+.hero h1 { font-size: clamp(48px, 5vw, 76px); text-shadow: none; }
+.hero .eyebrow, .hero-description { text-shadow: none; }
+.hero-neon-art { min-width: 0; pointer-events: none; }
+.hero-neon-art img { display: block; width: 100%; height: auto; object-fit: contain; filter: drop-shadow(0 0 28px #f39d0536); }
+.hero-status-card { position: static; width: fit-content; max-width: 430px; margin-top: 30px; border-color: #c989325c; background: #171411d9; }
+.hero-actions { flex-wrap: wrap; }
+
+@media (max-width: 950px) {
+  .hero-grid { grid-template-columns: minmax(0, .9fr) minmax(360px, 1.1fr); min-height: 700px; padding-right: 38px; padding-left: 38px; }
+  .hero h1 { font-size: clamp(43px, 6vw, 62px); }
+}
+
+@media (max-width: 620px) {
+  .brand-logo { width: 48px; height: 48px; }
+  .hero { min-height: 0; padding: 0; }
+  .hero-grid { display: flex; min-height: 0; flex-direction: column; align-items: stretch; gap: 20px; padding: 16px 20px 44px; }
+  .hero-neon-art { order: -1; width: 100%; }
+  .hero-neon-art img { width: 100%; max-height: 330px; }
+  .hero-copy { max-width: none; padding: 0; }
+  .hero h1 { max-width: 390px; font-size: clamp(40px, 11.5vw, 50px); }
+  .hero-description { max-width: 390px; }
+  .hero-status-card { width: 100%; margin-top: 18px; }
+  .hero-actions { align-items: stretch; }
 }
 
 @media (max-width: 380px) {
@@ -96,7 +127,6 @@
 .menu-visual-feature figcaption strong { color: #fff8ed; font: 400 clamp(40px, 5vw, 76px)/.98 Georgia, serif; letter-spacing: -.045em; }
 .menu-visual-feature figcaption p { max-width: 430px; margin: 26px 0 0; color: #c9bba9; font-size: 14px; line-height: 1.75; }
 .menu-story { position: relative; min-height: 380px; overflow: hidden; border: 1px solid #b7895130; background: #12100e; color: #f7efe4; }
-.menu-story-number { position: absolute; z-index: 1; top: 20px; right: 28px; color: #ebc98d55; font: 400 clamp(54px, 8vw, 120px)/1 Georgia, serif; letter-spacing: -.07em; }
 .menu-story-copy { position: relative; z-index: 2; display: flex; flex-direction: column; justify-content: center; min-height: inherit; padding: clamp(44px, 7vw, 96px); }
 .menu-story-kicker, .menu-item-label { margin: 0 0 14px; color: var(--copper); font-size: 9px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; }
 .menu-story h2 { max-width: 740px; margin: 0; color: #fff8ed; font: 400 clamp(42px, 6vw, 88px)/.96 Georgia, serif; letter-spacing: -.045em; }
@@ -112,7 +142,6 @@
 .menu-story--recipe .menu-story-items { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }
 .menu-story--recipe .menu-item-label { margin-top: 34px; }
 .menu-story--photo { min-height: 440px; background: radial-gradient(circle at 18% 70%, #184b4f55, transparent 30%), linear-gradient(120deg, #0b1718, #090908 66%); }
-.menu-story--photo .menu-story-number { color: #fff7e780; }
 .menu-story-photo { position: relative; min-height: inherit; margin: 0; overflow: hidden; }
 .menu-story-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 56%; }
 .menu-story-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent 70%, #090908); pointer-events: none; }
@@ -120,7 +149,6 @@
 .menu-story--gold { min-height: 440px; background: linear-gradient(135deg, #a76c2c 0, #50301a 44%, #17100c 100%); }
 .menu-story--gold::after { content: ""; position: absolute; inset: 14px; border: 1px solid #f1d08d50; pointer-events: none; }
 .menu-story--gold .menu-story-copy { align-items: center; text-align: center; }
-.menu-story--gold .menu-story-number { color: #fff3d46b; }
 .menu-story--minimal { min-height: 300px; border-width: 1px 0; background: transparent; }
 .menu-story--minimal .menu-story-copy { display: grid; grid-template-columns: 1fr 1.4fr; align-items: end; gap: 40px; }
 .menu-story--minimal .menu-story-items { margin: 0; }
@@ -161,7 +189,6 @@
   .menu-visual-feature figcaption strong { font-size: clamp(40px, 12vw, 54px); }
   .menu-story { min-height: 330px; }
   .menu-story-copy { padding: 48px 28px 38px; }
-  .menu-story-number { top: 15px; right: 20px; font-size: 60px; }
   .menu-story h2 { max-width: 290px; font-size: clamp(40px, 12vw, 56px); }
   .menu-story-description { margin-top: 18px; font-size: 14px; }
   .menu-story-items { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 18px; margin-top: 26px; }
@@ -184,4 +211,55 @@
   .menu-preview .section-heading > img { min-height: 290px; }
   .booking { min-height: 590px; height: auto; }
   .booking > img { object-position: 53% 50%; }
+}
+
+/* Structured menu, real mobile-bar photography, and official logo placements. */
+.preview-sips { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid #c989325c; border-bottom: 1px solid #c989325c; }
+.preview-sips article { min-height: 170px; padding: 28px 24px; border-right: 1px solid #c9893238; border-bottom: 1px solid #c9893238; background: #171411; }
+.preview-sips article:nth-child(3n) { border-right: 0; }
+.preview-sips article:nth-child(n + 4) { border-bottom: 0; }
+.preview-sips h3 { margin: 0 0 18px; color: var(--cream); font: 400 clamp(24px, 2.5vw, 36px)/1 Georgia, serif; }
+.preview-sips p { margin: 0; color: #c6bdb2; font-size: 12px; line-height: 1.65; }
+
+.menu-story--photo { display: grid; grid-template-columns: minmax(320px, 1fr) minmax(0, .9fr); }
+.menu-story-media { position: relative; min-height: 480px; overflow: hidden; }
+.menu-story-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent 72%, #090908); pointer-events: none; }
+.menu-story-media img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; }
+.menu-story--gold { background: radial-gradient(circle at 50% 30%, #c73e4d36, transparent 40%), linear-gradient(135deg, #5b271f, #17100c 72%); }
+.menu-story--copper { background: radial-gradient(circle at 84% 20%, #f39d0529, transparent 31%), linear-gradient(110deg, #382315, #171411 70%); }
+.menu-story--classic, .menu-story--recipe, .menu-story--minimal { background-color: #171411; }
+
+.footer-logo, .about-brand-logo, .confirmation-logo { display: block; object-fit: contain; }
+.footer-logo { width: 88px; height: 88px; flex: 0 0 auto; }
+.about-brand-logo { width: 118px; height: 118px; margin-bottom: 18px; }
+.confirmation-logo { width: 144px; height: 144px; margin: 0 auto 27px; }
+
+.find-us, .page-cta { background: var(--gold); }
+.events { background: var(--charcoal); color: var(--cream); }
+.events .event-grid { border-color: #c9893245; }
+.events .event-grid article { border-color: #c9893245; }
+.events .event-grid svg { color: var(--gold); }
+.events .event-grid p { color: #c6bdb2; }
+.events .event-grid h3 { color: var(--cream); }
+
+@media (max-width: 900px) {
+  .preview-sips { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .preview-sips article:nth-child(3n) { border-right: 1px solid #c9893238; }
+  .preview-sips article:nth-child(2n) { border-right: 0; }
+  .preview-sips article:nth-child(n + 4) { border-bottom: 1px solid #c9893238; }
+  .preview-sips article:nth-child(n + 5) { border-bottom: 0; }
+  .menu-story--photo { grid-template-columns: 1fr; }
+  .menu-story-media { min-height: 560px; }
+  .menu-story-media::after { background: linear-gradient(180deg, transparent 72%, #090908); }
+}
+
+@media (max-width: 620px) {
+  .brand-copy { display: none; }
+  .preview-sips { grid-template-columns: 1fr; }
+  .preview-sips article { min-height: 0; padding: 25px 22px; border-right: 0; border-bottom: 1px solid #c9893238; }
+  .preview-sips article:nth-child(3n), .preview-sips article:nth-child(2n), .preview-sips article:nth-child(n + 5) { border-right: 0; border-bottom: 1px solid #c9893238; }
+  .preview-sips article:last-child { border-bottom: 0; }
+  .menu-story-media { min-height: min(118vw, 520px); }
+  .footer-logo { width: 78px; height: 78px; }
+  .about-brand-logo { width: 104px; height: 104px; }
 }

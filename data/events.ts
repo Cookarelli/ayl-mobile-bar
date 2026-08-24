@@ -11,7 +11,7 @@ export const upcomingEvents: AylEvent[] = [
 
 export type AylDemoMode = "pouring" | "next-stop" | "off-clock";
 
-// Owner preview setting — switch this one value to show each AYL state.
+// Switch this value to show each AYL status state.
 export const AYL_DEMO_MODE: AylDemoMode = "pouring";
 
 export type AylDemoStatus = {
@@ -72,7 +72,7 @@ export function getDemoStatus(): AylDemoStatus {
     mapLabel: "ROCKFORD AREA",
     notification: {
       title: "THE ALCOHOLYLATOR HAS LANDED",
-      body: "A future alert could say: We’re pouring nearby tonight.",
+      body: "We’re pouring nearby tonight.",
       cta: "View Location",
     },
   };

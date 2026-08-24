@@ -6,7 +6,7 @@ import { MenuExperience } from "@/components/MenuExperience";
 
 export const metadata: Metadata = {
   title: "Menu",
-  description: "Explore the current Alcohol You Later mobile dry bar menu.",
+  description: "Explore the current Alcohol You Later mobile bar menu.",
 };
 
 export default function MenuPage() {

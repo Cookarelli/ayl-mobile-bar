@@ -24,23 +24,23 @@ export const metadata: Metadata = {
       ? new URL(`https://${process.env.VERCEL_URL}`)
       : undefined,
   title: {
-    default: "Alcohol You Later | Mobile Dry Bar",
+    default: "Alcohol You Later | Mobile Bar",
     template: "%s | Alcohol You Later",
   },
   description: "We bring the bar. You bring the party. Explore Alcohol You Later events, drinks, locations, and private event booking.",
-  icons: { icon: "/favicon.svg" },
+  icons: { icon: "/ayl/brand/ayl-logo-primary.png" },
   openGraph: {
-    title: "Alcohol You Later | Mobile Dry Bar",
+    title: "Alcohol You Later | Mobile Bar",
     description: "We bring the bar. You bring the party. Explore Alcohol You Later events, drinks, locations, and private event booking.",
     type: "website",
     siteName: "Alcohol You Later",
-    images: [{ url: "/ayl/cheers.jpg", width: 4032, height: 3024, alt: "Alcohol You Later mobile dry bar glowing at night" }],
+    images: [{ url: "/ayl/brand/ayl-neon-hero.png", width: 1536, height: 1024, alt: "Alcohol, You Later! Mobile Bar neon artwork" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Alcohol You Later | Mobile Dry Bar",
+    title: "Alcohol You Later | Mobile Bar",
     description: "We bring the bar. You bring the party. Explore Alcohol You Later events, drinks, locations, and private event booking.",
-    images: ["/ayl/cheers.jpg"],
+    images: ["/ayl/brand/ayl-neon-hero.png"],
   },
 };
 

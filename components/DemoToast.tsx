@@ -19,7 +19,7 @@ export function DemoToast() {
       <Link href="/find-us" onClick={() => setVisible(false)}>
         <span className="toast-icon"><MapPin size={17} /></span>
         <span className="toast-copy">
-          <small className="toast-kicker">Notification Preview</small>
+          <small className="toast-kicker">AYL location update</small>
           <strong>{notification.title}</strong>
           <small>{notification.body}</small>
           <em>{notification.cta} <ArrowRight size={14} /></em>
